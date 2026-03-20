@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CRITICAL BREACH</title>
+
+<style>
+body {
+    background:black;
+    color:lime;
+    font-family:monospace;
+    padding:20px;
+    overflow:hidden;
+    transition: background 0.5s;
+}
+
+/* RED ALERT MODE */
+.redAlert {
+    background: darkred !important;
+}
+
+#terminal {
+    white-space:pre-line;
+    z-index:1;
+    position:relative;
+}
+
+.warning {
+    color:red;
+    font-size:26px;
+    font-weight:bold;
+    text-align:center;
+    margin-top:20px;
+    animation: glitch 0.2s infinite;
+    z-index:1;
+    position:relative;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red; }
+    50% { text-shadow: -2px 0 blue; }
+    100% { text-shadow: 2px 0 red; }
+}
+
+.shake {
+    animation: shake 0.2s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px,2px); }
+    50% { transform: translate(-2px,-2px); }
+    100% { transform: translate(2px,2px); }
+}
+</style>
+
+</head>
+<body onclick="goFullScreen()">
+
+<div id="terminal"></div>
+<div id="alert" class="warning"></div>
+
+<audio id="alarm" src="https://www.soundjay.com/buttons/beep-07.wav"></audio>
+
+<script>
+let lines = [
+"Connecting to target device...",
+"IP detected: 192.168.43.217",
+"Access granted ✔",
+"Bypassing encryption...",
+"Injecting payload...",
+"Root access enabled ✔",
+"Tracking location...",
+"Location found: Kurdistan - Sulaymaniyah 📍",
+"Face detected ✔",
+"Extracting personal data...",
+"Uploading files..."
+];
+
+let i = 0;
+
+// Start countdown immediately
+let count = 60;
+function countdown() {
+    let interval = setInterval(()=>{
+        count--;
+        document.getElementById("count").innerText = count;
+
+        // 🔴 EVERYTHING AT 55s
+        if(count === 55){
+            document.body.classList.add("redAlert");
+            document.body.classList.add("shake");
+            document.getElementById("alarm").play();
+        }
+
+        if(count <= 0){
+            clearInterval(interval);
+            document.getElementById("alert").innerHTML = "☠ SYSTEM LOCKED ☠";
+        }
+    },1000);
+}
+
+// Show warning immediately and start countdown
+document.getElementById("alert").innerHTML =
+"⚠ YOU ARE H4CK1D ⚠<br>ALL YOUR DATA ARE STOLEN<br><br>DEVICE LOCK IN: <span id='count'>60</span>";
+countdown();
+
+function typeLine() {
+    if(i < lines.length){
+        document.getElementById("terminal").innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine,600);
+    }
+}
+typeLine();
+
+function goFullScreen(){
+    document.documentElement.requestFullscreen();
+}
+</script>
+
+</body>
+</html>
